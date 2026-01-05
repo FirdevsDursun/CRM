@@ -18,6 +18,11 @@ namespace Business.Profiles
             CreateMap<Lead, LeadListItemDTO>().ForMember(dest => dest.AssignedUserName, opt => opt.MapFrom(src => src.AssignedUser != null ? $"{src.AssignedUser.FirstName} {src.AssignedUser.LastName}" : null
                 ));
             CreateMap<LeadCreateDTO, Lead>();
+            CreateMap<Lead, LeadDetailDTO>()
+                .ForMember(dest => dest.AssignedUserName, opt => opt.MapFrom(src => src.AssignedUser != null ? $"{src.AssignedUser.FirstName} {src.AssignedUser.LastName}" : null
+                ));
+
+            CreateMap<CustomerCreateDTO, Customer>();
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace UI.Web.Controllers
 {
+
     public class AccountController : Controller
     {
         private readonly IAuthService service;

@@ -42,6 +42,7 @@ namespace Data
             }
             catch (Exception ex)
             {
+
                 await DisposeAsync();
                 throw ex;
             }

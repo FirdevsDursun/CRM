@@ -5,6 +5,35 @@
     ViewBag.Title = "Register Form";
 }
 
+<style>
+    
+    .auth-bg {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+        background: linear-gradient(135deg, #ff9a9e 0%, #ff6ea7 45%, #c77dff 100%);
+        color: #222;
+    }
+
+    .auth-panel {
+        background: rgba(255,255,255,0.95);
+        border-radius: 12px;
+        padding: 26px;
+        box-shadow: 0 8px 24px rgba(46,41,51,0.12);
+        max-width: 480px;
+        width: 100%;
+    }
+
+        .auth-panel .form-control {
+            background: transparent;
+        }
+</style>
+
+<div class="auth-bg">
+    <div class="auth-panel">
+        <h4 class="mb-3 text-center">Create your account</h4
 <form method="post" class"my-3">
     @Html.AntiForgeryToken()
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -44,3 +73,4 @@
 <h6 class="text-center">
     Already have an account? <a asp-action="login" asp-controller="account" class="link-primary">Login</a>
 </h6>>
+

@@ -5,29 +5,67 @@
     ViewBag.Title = "Login";
 }
 
-<form asp-action="Login">
-    @Html.AntiForgeryToken()
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="form-floating mb-3">
-        <label asp-for="Email" class="control-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div class="form-floating mb-3">
-        <label asp-for="Password" class="control-label"></label>
-        <input asp-for="Password" class="form-control" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-    <div class="form-group form-check">
-        <label class="form-check-label">
-            <input class="form-check-input" asp-for="RememberMe" /> @Html.DisplayNameFor(model => model.RememberMe)
-        </label>
-    </div>
-    <div class="form-group">
-        <input type="submit" value="Create" class="btn btn-primary" />
-    </div>
-</form>
-<h6>
-   Are you new? <a asp-action="register" asp-controller="account" class="link-primary">Register</a>
-</h6>
+<style>
+
+    .auth-bg {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+        background: linear-gradient(135deg, #ff9a9e 0%, #ff6ea7 45%, #c77dff 100%);
+        color: #222;
+    }
+
+
+    .auth-panel {
+        background: rgba(255,255,255,0.92);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 8px 24px rgba(46, 41, 51, 0.12);
+        max-width: 480px;
+        width: 100%;
+    }
+
+
+        .auth-panel .form-control {
+            background: transparent;
+        }
+
+
+    {
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    }
+</style>
+<div class="auth-bg">
+    <div class="auth-panel">
+        <h2 class="mb-4 text-center">Login to Your Account</h2>
+        <form asp-action="Login">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-floating mb-3">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <label asp-for="Password" class="control-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="RememberMe" /> @Html.DisplayNameFor(model => model.RememberMe)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+        <h6>
+            Are you new? <a asp-action="register" asp-controller="account" class="link-primary">Register</a>
+        </h6>
 

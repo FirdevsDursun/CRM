@@ -26,7 +26,7 @@ namespace Business.Services
         {
             if (user.IsInRole("Admin"))
             {
-                var customers = await unitOfWork.CustomerRepository.FindManyAsync(null,"Activities", "Oppertunities", "AssignedUser");
+                var customers = await unitOfWork.CustomerRepository.FindManyAsync(null,"Activities", "Opportunities", "AssignedUser");
                 return mapper.Map<IEnumerable<CustomerListItemDTO>>(customers);
                 /*
                 return from c in customers
@@ -46,7 +46,7 @@ namespace Business.Services
             }
             else
             {
-                var customers = await unitOfWork.CustomerRepository.FindManyAsync(x => x.AssignedUserId == user.FindFirstValue(ClaimTypes.NameIdentifier), "Activities", "Oppertunities", "AssignedUser");
+                var customers = await unitOfWork.CustomerRepository.FindManyAsync(x => x.AssignedUserId == user.FindFirstValue(ClaimTypes.NameIdentifier), "Activities", "Opportunities", "AssignedUser");
                 return mapper.Map<IEnumerable<CustomerListItemDTO>>(customers);
             }
         }

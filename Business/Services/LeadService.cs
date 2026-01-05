@@ -5,6 +5,7 @@ using Core.Concretes.DTOs;
 using Core.Concretes.Entities;
 using Core.Concretes.Enums;
 using Microsoft.AspNetCore.Http;
+using System.Data;
 using System.Linq.Expressions;
 using System.Security.Claims;
 using Utilities.Helpers;
@@ -36,6 +37,7 @@ namespace Business.Services
                         Type = type,
                         RelatedLeadId = lead_id,
                         AssignedUserId = user.FindFirstValue(ClaimTypes.NameIdentifier),
+                        DueDate = DateTime.Now,
                     };
                     await UnitOfWork.ActivityRepository.CreateAsync(activity);
                     await UnitOfWork.ComitAsync();
@@ -48,6 +50,36 @@ namespace Business.Services
             {
 
                 return new ErrorResult(["Operation failed!" + ex.Message]);
+            }
+        }
+
+        public async Task<IResult> ConvertToCustomer(CustomerCreateDTO model)
+        {
+            try
+            {
+                var lead = await UnitOfWork.LeadRepository.FindByIdAsync(model.LeadId);
+                if(lead != null)
+                {
+                    var Customer = mapper.Map<Customer>(model);
+                    await UnitOfWork.CustomerRepository.CreateAsync(Customer);
+                    await UnitOfWork.ComitAsync();
+
+
+                    lead.Status = LeadStatus.Converted;
+                    lead.CreatedDate = DateTime.Now;
+                    lead.ConvertedCustomerId = Customer.Id;
+                    await UnitOfWork.LeadRepository.UpdateAsync(lead);
+                    await UnitOfWork.ComitAsync();
+                    return new SuccessResult();
+
+                }
+                return new ErrorResult(["Lead not found!"]);
+
+            }
+            catch (Exception ex)
+            {
+
+                return new ErrorResult(["Operation failed!", ex.Message]);
             }
         }
 
@@ -83,6 +115,13 @@ namespace Business.Services
             }
 
         }
+        public async Task<LeadDetailDTO?> GetDetailAsync(int lead_id)
+        {
+            var leads = await UnitOfWork.LeadRepository.FindManyAsync(x=>x.Id == lead_id, "ConvertedCustomer", "AssignedUser", "Activities");
+            var lead = leads.FirstOrDefault();
+            return lead != null ? mapper.Map<LeadDetailDTO>(lead) : null;
+        }
+
         public async Task<IResult> ImportFromFileAsync(IFormFile file)
         {
             try

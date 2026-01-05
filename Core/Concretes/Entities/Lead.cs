@@ -21,8 +21,7 @@ namespace Core.Concretes.Entities
         public LeadSource Source { get; set; }
         public LeadStatus Status { get; set; } = LeadStatus.New;
 
-        public virtual ICollection<Activity> Activity { get; set; } = [];
-
+        public virtual ICollection<Activity> Activities { get; set; } = [];
     }
 
 }
